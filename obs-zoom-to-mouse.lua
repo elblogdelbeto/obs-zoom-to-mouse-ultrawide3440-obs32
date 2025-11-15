@@ -784,8 +784,10 @@ function get_target_position(zoom)
     -- Remember that because we are using a crop/pad filter making the size smaller (dividing by zoom) means that we see less of the image
     -- in the same amount of space making it look bigger (aka zoomed in)
     local new_size = {
-        width = zoom.source_size.width / zoom.zoom_to,
-        height = zoom.source_size.height / zoom.zoom_to
+        --width = zoom.source_size.width / zoom.zoom_to,
+        width = 1920, --1280, -- 2560 --harocded values for monitor 3440 width
+        --height = zoom.source_size.height / zoom.zoom_to
+        height = 1080 --720 -- 1440 -- --harocded values for monitor 1440 height
     }
 
     -- New offset for the crop/pad filter is whereever we clicked minus half the size, so that the clicked point because the new center
